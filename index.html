@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mobile Legends: Bang Bang</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+
+    body {
+      background-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .hero-section {
+      height: 50vh; /* Half screen */
+      background: url("img/mobile-legends.jpg") center center / cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65); /* darkness level */
+      z-index: 1;
+    }
+
+    .hero-section .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+
+    .hero-section p {
+      color: #cbd5f5;
+    }
+
+    .gallery-card {
+      background-color: #020617;
+      border: none;
+      color: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-card:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery-card img {
+      object-fit: cover;
+      height: 250px;
+    }
+
+    footer {
+      background: #020617;
+      padding: 20px;
+      text-align: center;
+      color: #94a3b8;
+    }
+
+    .hero-img:hover {
+      filter: drop-shadow(0 0 10px #3b82f6);
+      transform: scale(1.03);
+      transition: 0.3s ease;
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+  <div class="container">
+    <h1>Mobile Legends: Bang Bang</h1>
+    <p>Choose your heroes. Enter the battlefield. Dominate the game.</p>
+    <a href="#gallery" id="scrollBtn" class="btn btn-primary mt-3">View Heroes</a>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="py-5 bg-dark">
+  <div class="container text-center">
+    <h2>About the Game</h2>
+    <p class="mt-3">
+      Join your friends in Mobile Legends: Bang Bang, the brand new 5v5 MOBA showdown, and fight against real players! Choose your favorite heroes and build the perfect team with your comrades-in-arms! 10-second matchmaking, 10-minute battles. 
+      Laning, jungling, pushing, and teamfighting, all the fun of PC MOBA and action games in the palm of your hand! Feed your eSports spirit!
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY SECTION -->
+<section id="gallery" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Hero Gallery</h2>
+    <div class="row" id="heroGallery">
+      <!-- JavaScript will inject hero cards here -->
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Mobile Legends Fan Website | For educational use only</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- HERO GALLERY SCRIPT -->
+<script>
+  const heroes = [
+    {
+      name: "Saber",
+      role: "Assassin",
+      image: "img/saber.jpg",
+      description: "Once called Duanmeng and obsessed with kendo, Saber came to Laboratory 1718 to transform himself in order to pursue true invincibility, but his memory was erased and he became a killing machine. The torture of his memories drove him to finally destroy the laboratory and he set off on a life on the run searching for the past."
+    },
+    {
+      name: "Yu Zhong",
+      role: "Fighter",
+      image: "img/yu-zhong.jpg",
+      description: "A reincarnation of the Black Dragon, but Yu Zhong had no memory of the Black Dragon at first. After the Great Dragon accepted him as an apprentice. Yu Zhong went to the Land of Dawn in search of adventure, where he met Luo Yi and was awakened by her. After that, Yu Zhong rushed into the Forbidden Area to get back the Reverse Scale belonged to the Black Dragon and became the complete Black Dragon."
+    },
+    {
+      name: "Yin",
+      role: "Fighter / Assassin",
+      image: "img/yin.jpg",
+      description: "Yin was an orphan found and raised by locals of Floral Falls. In an unfortunate incident, he ran into the fleeing Evil God, Lieh, and had since become the latter's vessel. Although he'd managed to regain control of his body, there was always the risk the Evil God would break loose and wreak navoc upon everything he came into contact with. To protect his loved ones and hometown, Yin embarked on the journey to Moniyan Empire alone in seeking a cure."
+    },
+    {
+      name: "Pharsa",
+      role: "Mage",
+      image: "img/pharsa.jpg",
+      description: "As princess of the Crow Clan of Askati Forest, she was born with mutated blood. The mutation could gain her amazing abilities if she is awakened. When Alice invaded Askati Forest, the awakened Pharsa drove Alice away and lost her eyesight. After that, her lover turned himself into a crow to replace her eyes."
+    },
+    {
+      name: "Vexana",
+      role: "Mage",
+      image: "img/vexana.jpg",
+      description: "Vexana was the majestic ruler of Necrokeep, the gentle mother of the undead, but also the only glimmer of light that penetrated the Mist, bringing hope to this cursed land shunned by both life and death."
+    },
+    {
+      name: "Moskov",
+      role: "Marksman",
+      image: "img/moskov.png",
+      description: "Moskov and Khaleed fought together with the Thornwolf Tribe, but Khaleed became more popular than Moskov, which was very hard for Moskov to take. When Khufra was awakened, Moskov rushed to the battlefield to prove himself despite the dissuasions of his companions, but he almost lost his life, and all his family members died. He was so desperate that he gave his soul to the abyss and has lived for revenge ever since."
+    }
+  ];
+
+  const gallery = document.getElementById("heroGallery");
+
+  heroes.forEach((hero, index) => {
+    gallery.innerHTML += `
+      <div class="col-lg-4 col-md-6 mb-4">
+        <div class="card gallery-card h-100">
+          <img src="${hero.image}"
+              class="card-img-top hero-img"
+              alt="${hero.name}"
+              data-bs-toggle="modal"
+              data-bs-target="#heroModal"
+              data-index="${index}"
+              style="cursor:pointer">
+          <div class="card-body text-center">
+            <h5 class="card-title">${hero.name}</h5>
+            <p class="card-text">${hero.role}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Fill modal on click
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("hero-img")) {
+      const hero = heroes[e.target.getAttribute("data-index")];
+
+      document.getElementById("heroModalLabel").textContent = hero.name;
+      document.getElementById("heroImage").src = hero.image;
+      document.getElementById("heroRole").textContent = hero.role;
+      document.getElementById("heroDescription").textContent = hero.description;
+    }
+  });
+</script>
+
+<!-- HERO MODAL -->
+<div class="modal fade" id="heroModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-header border-0">
+        <h2 class="modal-title" id="heroModalLabel"></h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="heroImage" class="img-fluid rounded mb-3" style="max-height:400px;">
+        <p id="heroRole" class="fs-5"></p>
+        <p id="heroDescription"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const scrollBtn = document.getElementById("scrollBtn");
+  const target = document.getElementById("gallery");
+
+  function easeInOutCubic(t) {
+    return t < 0.5
+      ? 4 * t * t * t
+      : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  scrollBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    const start = window.pageYOffset;
+    const end = target.getBoundingClientRect().top + start;
+    const duration = 1000; // speed in ms
+
+    let startTime = null;
+
+    function animateScroll(time) {
+      if (!startTime) startTime = time;
+      const elapsed = time - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const ease = easeInOutCubic(progress);
+
+      window.scrollTo(0, start + (end - start) * ease);
+
+      if (progress < 1) requestAnimationFrame(animateScroll);
+    }
+
+    requestAnimationFrame(animateScroll);
+  });
+</script>
+
+</body>
+</html>
